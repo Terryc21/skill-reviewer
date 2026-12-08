@@ -201,13 +201,14 @@ v0.3.0 (May 2026). Five releases so far; the skill reviews itself after each mea
 
 ## Related skills
 
-[**bug-echo**](https://github.com/Terryc21/bug-echo) — find the same bug elsewhere after a fix ·
-[**bug-prospector**](https://github.com/Terryc21/bug-prospector) — hunt for bugs before a release ·
-[**workflow-audit**](https://github.com/Terryc21/workflow-audit) — trace SwiftUI behaviour ·
-[**unforget**](https://github.com/Terryc21/unforget) — one file for everything you deferred ·
-[**radar-suite**](https://github.com/Terryc21/radar-suite) — six skills tracing user paths ·
-[**prompter**](https://github.com/Terryc21/prompter) — rewrite prompts before running them ·
-[**tutorial-creator**](https://github.com/Terryc21/tutorial-creator) — lessons from your own code
+[**bug-echo**](https://github.com/Terryc21/bug-echo): find the same bug elsewhere after a fix ·
+[**bug-prospector**](https://github.com/Terryc21/bug-prospector): hunt for bugs before a release ·
+[**workflow-audit**](https://github.com/Terryc21/workflow-audit): trace SwiftUI behaviour ·
+[**unforget**](https://github.com/Terryc21/unforget): one file for everything you deferred ·
+[**time-bomb**](https://github.com/Terryc21/time-bomb): Swift code that crashes on aged data ·
+[**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): screen-by-screen SwiftUI review ·
+[**prompter**](https://github.com/Terryc21/prompter): rewrite prompts before running them ·
+[**tutorial-creator**](https://github.com/Terryc21/tutorial-creator): lessons from your own code
 
 ## Author
 
