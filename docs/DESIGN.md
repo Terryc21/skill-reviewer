@@ -150,7 +150,7 @@ The skill is therefore a literal artifact of using Claude Code well: each step g
 
 ## Release history
 
-- **Unreleased:** `cost` lens (`protocol.md` § Run cost); `discoverability` hands trigger measurement to skill-creator; `tests` reports scripts tested and behavior tested separately and counts `evals/` case folders.
+- **v0.4.0 (2026-12-10):** `cost` lens (`protocol.md` § Run cost); `discoverability` hands trigger measurement to skill-creator; `tests` reports scripts tested and behavior tested separately and counts `evals/` case folders.
 - **v0.3.0 (2026-05-17)** — Card-format output. Replaced the v0.2 8-section structure (TL;DR / Per-file findings / Cross-file findings / Quality signals / Recommended actions / Verification / Files referenced) with a 4-section card structure (TL;DR / Strengths / Findings / Patterns). Motivation: in practice the v0.2 format mentioned each finding 3-5 times across overlapping sections, forcing readers to reconcile multiple views to act. Cards mention each finding exactly once. Word budgets shrank ~50%. See `reference/output-format.md § What changed in v0.3`.
 - **v0.2.1 (2026-05)** — Three onboarding-polish gaps from the v0.2.0 self-review.
 - **v0.2.0 (2026-05)** — `--second-opinion` flag, additional lens variants, refined severity rubric.

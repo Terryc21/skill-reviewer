@@ -17,7 +17,7 @@ You built a skill. You want feedback. You ask a friend. Your friend says: "Looks
 - **Install:** Two `/plugin` commands in Claude Code (below); then `/skill-reviewer` is available in any session.
 - **Try first:** `/skill-reviewer summary /path/to/some-skill` — 5-minute sanity check (TL;DR + top 5 strengths + top 5 weaknesses). Lighter than a full review.
 - **Example output:** [a real review of the `unforget` skill](skills/skill-reviewer/examples/sample-report-unforget.md).
-- **Maturity:** v0.3.0; five releases so far; the skill reviews itself after every meaningful edit.
+- **Maturity:** v0.4.0; six releases so far; the skill reviews itself after every meaningful edit.
 
 ## Newer to Claude Code?
 
@@ -192,7 +192,7 @@ Things this skill **won't** accept:
 
 ## Where it stands
 
-v0.3.0 (May 2026). Five releases so far; the skill reviews itself after each meaningful edit.
+v0.4.0 (December 2026). Six releases so far; the skill reviews itself after each meaningful edit.
 
 **Well tested on.** Skills built as plugins, and skills whose main file is a short index pointing at other files — my own (`unforget`, `bug-echo`, `prompter`, `tutorial-creator`, `radar-suite`). The sample report at `skills/skill-reviewer/examples/sample-report-unforget.md` is the reference example.
 

@@ -1,6 +1,6 @@
 ---
 name: skill-reviewer
-version: 0.3.0
+version: 0.4.0
 description: 'Use when reviewing a Claude Code skill, auditing skill quality before publish, or asking "is this skill any good?". Produces structured reports with file:line citations, severity-rated findings cards, and an optional second-opinion pass. Lens variants: full (default), safety, discoverability, architecture, parseability, tests, cost, quick.'
 license: Apache-2.0
 ---
