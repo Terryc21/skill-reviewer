@@ -202,7 +202,7 @@ v0.4.0 (December 2026). Six releases so far; the skill reviews itself after each
 - **`discoverability` measures, or tells you how.** It says whether the skill has a trigger eval set, how to run it with skill-creator, and to spot-check a low score by hand before trusting it. For a skill only the user can invoke, it says trigger tuning doesn't apply.
 - **`tests` gives two verdicts.** Scripts tested, and behavior tested. A skill whose prose is checked only by hand no longer reads as fully tested.
 
-**Well tested on.** Skills built as plugins, and skills whose main file is a short index pointing at other files — my own (`unforget`, `bug-echo`, `prompter`, `tutorial-creator`, `radar-suite`). The sample report at `skills/skill-reviewer/examples/sample-report-unforget.md` is the reference example.
+**Well tested on.** Skills built as plugins, and skills whose main file is a short index pointing at other files — my own (`unforget`, `bug-echo`, `prompter`, `tutorial-creator`). The sample report at `skills/skill-reviewer/examples/sample-report-unforget.md` is the reference example.
 
 **Less tested on.** Skills that are one file, and skills with a lot of helper scripts — no example of either yet. Skills by other authors, and repos with several authors, have no review history at all.
 
