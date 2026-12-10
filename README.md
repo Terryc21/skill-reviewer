@@ -123,6 +123,7 @@ The skill always reads the live files at the path you give it. If you want a "di
 - **You're auditing someone else's skill** and don't want to invent a review structure from scratch.
 - **You're about to merge a big PR to a skill** and want a structured pre-merge audit.
 - **You suspect your own review is too kind** (or too harsh) and want a second-opinion pass to challenge your top conclusions.
+- **Your skill starts subagents, loops, or wakes other sessions** and you want to know where its tokens go before your users do (`--lens=cost`).
 
 The skill is designed for the moment when you've stared at your own work for too long and can't see what's missing.
 
@@ -164,6 +165,7 @@ That runs the full review, then dispatches an independent reviewer to challenge 
 - **It doesn't auto-fix anything.** Reports go to you; you decide what to act on. (If you want an auto-fix tool, that's a different tool, and probably a more dangerous one.)
 - **It doesn't give a single grade.** No "B+ skill" or "8/10." A multi-axis review tells you specifically what's good and what's not. A grade hides the dimensions.
 - **It doesn't compare to a "best skill" template.** Skills have legitimate stylistic variation. Imposing uniformity is worse than the variation it removes.
+- **It doesn't run your skill.** It reads files. Whether a skill triggers on the right requests, and whether its prose produces the right behavior, can only be measured by running it. For that, the `discoverability` and `tests` lenses point you to Anthropic's skill-creator (trigger evals and output evals) and say what a run would cost. A full trigger-tuning loop can take up to 300 headless Claude runs, so starting one stays your call.
 - **It doesn't chain three reviewers.** `--second-opinion` is one challenger. Three reviewers don't add proportional value; if the first pair strongly disagrees, that's signal you need a human tiebreaker, not another LLM.
 
 ## Origin
@@ -193,6 +195,12 @@ Things this skill **won't** accept:
 ## Where it stands
 
 v0.4.0 (December 2026). Six releases so far; the skill reviews itself after each meaningful edit.
+
+**New in 0.4.0.**
+
+- **A `cost` lens.** It names what a run costs, with file:line: what loads on every run, instructions that loop or wake other sessions, subagents that read one small thing per step, and cost claims nobody measured. It never suggests a saving that drops a check or adds a step for the user; a trade-off like that becomes a finding instead.
+- **`discoverability` measures, or tells you how.** It says whether the skill has a trigger eval set, how to run it with skill-creator, and to spot-check a low score by hand before trusting it. For a skill only the user can invoke, it says trigger tuning doesn't apply.
+- **`tests` gives two verdicts.** Scripts tested, and behavior tested. A skill whose prose is checked only by hand no longer reads as fully tested.
 
 **Well tested on.** Skills built as plugins, and skills whose main file is a short index pointing at other files — my own (`unforget`, `bug-echo`, `prompter`, `tutorial-creator`, `radar-suite`). The sample report at `skills/skill-reviewer/examples/sample-report-unforget.md` is the reference example.
 
