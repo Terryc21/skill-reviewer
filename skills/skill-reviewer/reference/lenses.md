@@ -19,7 +19,8 @@ Lenses produce reports in the card format defined in `reference/output-format.md
 | `safety` | Destructive operations, backups, recovery, error handling, fail-soft, forward-compat | Trigger phrasing, README, parseability |
 | `architecture` | File structure, single-source-of-truth, spec-substitution discipline, redundancy, cross-file refs | Trigger phrasing, install UX |
 | `parseability` | Output formats, canonical schemas, regex provided where needed, machine-readable export | Discoverability, README narrative |
-| `tests` | What's tested, what's silently untested, coverage of destructive helpers, fixture quality | Trigger phrasing, README, parseability |
+| `tests` | What's tested, what's silently untested, coverage of destructive helpers, fixture quality, scripts tested vs behavior tested | Trigger phrasing, README, parseability |
+| `cost` | What a run costs: what loads every run, wakes, loops and subagent briefs, many reads where a one-line script would do, measured vs asserted cost claims | Trigger phrasing, README narrative, parseability, test coverage |
 | `quick` | TL;DR + 3-5 strengths + up to 5 finding cards + Next step | Patterns section, second-opinion banner |
 
 **Word budgets** for each lens (target and hard cap) live in `reference/output-format.md` § Word budget by lens. That table is canonical; if you need length guidance, read it there.
@@ -43,6 +44,7 @@ Use when: this is the first time reviewing the skill, or the author wants a comp
 - Install UX (number of steps, fallback paths, recovery from misclick)
 - SKILL.md frontmatter description phrasing (verb-first? trigger phrases listed?)
 - Activation path verification: would a user saying X cause this skill to fire?
+- Trigger measurement (part of the protocol section above): eval set present, absent, or not applicable, with the hand-off to skill-creator
 
 **Skip:**
 - Test coverage
@@ -117,15 +119,34 @@ Use when: the skill produces structured output that other tools will consume, or
 - Silent-untested detection (is anything untested without acknowledgement?)
 - Test harness quality (deterministic? bless-mode discipline?)
 - Fixture quality
+- Behavioral coverage: `evals/` case folders and other behavioral evals, reported apart from script tests
 
 **Skip:**
 - Trigger phrasing
 - README
 - Architecture (unless it blocks testability)
 
-**Output:** TL;DR + Strengths + Findings (one card per helper or feature with a coverage gap, plus cards for silent-untested patterns) + Patterns + Next step. The Patterns section is a good place to summarize coverage gaps that span multiple helpers.
+**Output:** TL;DR + Strengths + Findings (one card per helper or feature with a coverage gap, plus cards for silent-untested patterns) + Patterns + Next step. The TL;DR states "scripts tested" and "behavior tested" as two separate verdicts. The Patterns section is a good place to summarize coverage gaps that span multiple helpers.
 
-Use when: the skill has helper scripts/code and the author wants a test-coverage audit before adding more features.
+Use when: the skill has helper scripts/code or prose-driven behavior, and the author wants a test-coverage audit before adding more features.
+
+### `cost`
+
+**Apply:**
+- "Run cost" section of protocol.md (in full)
+- SKILL.md and the companion-files table, read for what loads on every run (the `architecture` lens judges structure; this lens judges what it costs)
+- Every brief the skill writes for a subagent or another session
+- Existing scripts, as candidates to replace multi-file reads
+
+**Skip:**
+- Trigger phrasing
+- README narrative
+- Parseability
+- Test coverage
+
+**Output:** TL;DR + Strengths + Findings (one card per cost driver; each Fix says what it saves and confirms no check or user step is lost; a trade-off the skill already made is a card too) + Patterns + Next step.
+
+Use when: the skill runs often, wakes sessions, loops, or starts subagents, or the author wants a run cheaper without making it weaker.
 
 ### `quick`
 
@@ -156,6 +177,7 @@ Decision flowchart:
 - **Skill produces output other tools consume** → `parseability`
 - **Skill has scripts/code with tests** → `tests`
 - **Asking "will users actually find this?"** → `discoverability`
+- **Skill runs often, wakes sessions or starts subagents** → `cost`
 
 Multiple lenses can be run sequentially on the same skill. Each produces an independent report. The full lens subsumes the others; running `full` after a single-lens review may surface the same findings.
 

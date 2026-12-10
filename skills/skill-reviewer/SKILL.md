@@ -1,7 +1,7 @@
 ---
 name: skill-reviewer
 version: 0.3.0
-description: Use when reviewing a Claude Code skill, auditing skill quality before publish, or asking "is this skill any good?". Produces structured reports with file:line citations, severity-rated findings cards, and an optional second-opinion pass. Lens variants: full (default), safety, discoverability, architecture, parseability, tests, quick.
+description: 'Use when reviewing a Claude Code skill, auditing skill quality before publish, or asking "is this skill any good?". Produces structured reports with file:line citations, severity-rated findings cards, and an optional second-opinion pass. Lens variants: full (default), safety, discoverability, architecture, parseability, tests, cost, quick.'
 license: Apache-2.0
 ---
 
@@ -41,7 +41,7 @@ Three things distinguish a skill-reviewer report from generic feedback:
 
 | Flag | Purpose | Full spec |
 |---|---|---|
-| `--lens=<name>` | Apply one of the seven lens variants (`full`, `discoverability`, `safety`, `architecture`, `parseability`, `tests`, `quick`) | `reference/lenses.md` |
+| `--lens=<name>` | Apply one of the eight lens variants (`full`, `discoverability`, `safety`, `architecture`, `parseability`, `tests`, `cost`, `quick`) | `reference/lenses.md` |
 | `--second-opinion` | Add a reconciliation pass from an independent reviewer | `reference/second-opinion.md` |
 | `--force` | Bypass detection refusal (review a path that doesn't look like a skill) | `reference/detection.md` § Refusal patterns |
 
@@ -57,6 +57,7 @@ Three things distinguish a skill-reviewer report from generic feedback:
 - **Skill produces structured output for other tools** → `/skill-reviewer review <path> --lens=parseability`
 - **Skill has scripts/code with tests** → `/skill-reviewer review <path> --lens=tests`
 - **Asking "will users find this and trigger it correctly?"** → `/skill-reviewer review <path> --lens=discoverability`
+- **Skill runs often, wakes sessions or starts subagents** → `/skill-reviewer review <path> --lens=cost`
 - **Not sure what shape the skill is** → `/skill-reviewer detect <path>`
 - **Don't know what lenses exist** → `/skill-reviewer lenses`
 - **Path doesn't look like a skill but you want to review it anyway** → `/skill-reviewer review <path> --force` (bypasses detection refusal; see `reference/detection.md` for refusal conditions)
@@ -70,7 +71,7 @@ This SKILL.md is intentionally thin. The full spec is split across `reference/*.
 | File | What's in it | Loaded when |
 |---|---|---|
 | `reference/protocol.md` | The full review protocol: reviewer's role, what to read, what to evaluate, anti-patterns to avoid | Running `review` (any lens) |
-| `reference/lenses.md` | Definitions of the 7 lens variants and how to choose one | Running `review` with `--lens`, or `lenses`, or deciding which lens to apply |
+| `reference/lenses.md` | Definitions of the 8 lens variants and how to choose one | Running `review` with `--lens`, or `lenses`, or deciding which lens to apply |
 | `reference/severity-rubric.md` | Severity colors, effort estimates, hybrid table format, quick-win tag rules | Producing any findings table or per-file findings |
 | `reference/second-opinion.md` | Second-opinion subagent workflow with reconciliation rules | Running `review --second-opinion` |
 | `reference/detection.md` | Skill-detection heuristics, classification, adaptive depth budgets, refusal patterns | Running `detect`, or any `review` invocation (detection runs implicitly first) |

@@ -142,7 +142,8 @@ A lens narrows the audit to one concern. Use them when you don't need a full aud
 | `safety` | Does this skill back up before destructive operations? Recover from failures? |
 | `architecture` | Is the file structure coherent? Are there duplicate sources of truth? |
 | `parseability` | Can downstream tools consume the skill's output reliably? |
-| `tests` | What's tested, what's silently untested, what's explicitly untested? |
+| `tests` | What's tested, what's silently untested, what's explicitly untested? Are the scripts tested, and is the behavior? |
+| `cost` | What does a run cost, and where can it be cheaper without checking less? |
 
 A full lens reference (focus list + skip list per lens) lives in [`skills/skill-reviewer/reference/lenses.md`](skills/skill-reviewer/reference/lenses.md).
 

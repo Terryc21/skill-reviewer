@@ -189,6 +189,7 @@ Cards carry every finding's full detail in ~50 words each, so the targets below 
 | `architecture` | ~1000 | 1500 |
 | `parseability` | ~700 | 1000 |
 | `tests` | ~700 | 1000 |
+| `cost` | ~800 | 1200 |
 | `quick` | ~500 | 800 |
 
 If you're about to exceed the hard cap, stop and check: are you re-explaining a finding that's already in a card? Are you re-introducing a per-file or cross-file taxonomy section that v0.3 removed? Don't pad to hit the target — under-budget reports for short skills are fine.
@@ -201,7 +202,7 @@ If you're about to exceed the hard cap, stop and check: are you re-explaining a 
 
 ```
 skill-reviewer <version> (<install path>)
-Lenses: full, discoverability, safety, architecture, parseability, tests, quick
+Lenses: full, discoverability, safety, architecture, parseability, tests, cost, quick
 Subcommands: review, summary, lenses, detect
 ```
 

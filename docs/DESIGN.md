@@ -127,6 +127,8 @@ Settled with rationale and reopen criteria. Tracked here for transparency and to
 
 2. **[DECIDED, v0.3.1] Subcommand registration vs activation-with-arg-parsing.** Decision: **activation-with-arg-parsing**, no `commands/` directory. The plugin registers `/skill-reviewer` once; Claude parses the argument string as a subcommand. Considered alternative: add one `commands/<subcommand>.md` file per documented subcommand so each becomes a native slash command with autocomplete. Activation-parsing chosen because (a) the subcommands are short and the argument shape is stable, (b) per-subcommand command files would duplicate spec already in `reference/`, (c) the plugin schema's `commands` surface is still maturing and adding files now risks drift if the schema changes. **Reopen criteria:** users report routing failures where Claude doesn't recognize a subcommand string, OR the plugin schema gains tab-completion semantics that materially improve UX, OR a subcommand surface stops being shaped like one CLI verb + one path argument.
 
+3. **[DECIDED, unreleased] Measuring behavior: hand off to skill-creator, don't absorb it.** skill-reviewer reads; it does not run the skill under review. Trigger rates and behavioral evals need runs, which Anthropic's skill-creator already does (`scripts/run_loop.py` for trigger tuning, `evals/` case folders for behavior, the layout `claude plugin eval` reads). So the `discoverability` and `tests` lenses report whether those measurements exist and point to skill-creator (`skills/skill-reviewer/reference/protocol.md` § Trigger-phrasing quality, § Test coverage); they copy none of its scripts and run nothing. This keeps the "runs no scripts" promise in `README.md` § Privacy, and leaves the token cost of a run (a full trigger loop is up to 300 headless runs) to the author's choice. **Reopen criteria:** skill-creator's eval layout or scripts move or change shape, OR users ask skill-reviewer to run evals itself.
+
 ---
 
 ## Origin
@@ -148,6 +150,7 @@ The skill is therefore a literal artifact of using Claude Code well: each step g
 
 ## Release history
 
+- **Unreleased:** `cost` lens (`protocol.md` § Run cost); `discoverability` hands trigger measurement to skill-creator; `tests` reports scripts tested and behavior tested separately and counts `evals/` case folders.
 - **v0.3.0 (2026-05-17)** — Card-format output. Replaced the v0.2 8-section structure (TL;DR / Per-file findings / Cross-file findings / Quality signals / Recommended actions / Verification / Files referenced) with a 4-section card structure (TL;DR / Strengths / Findings / Patterns). Motivation: in practice the v0.2 format mentioned each finding 3-5 times across overlapping sections, forcing readers to reconcile multiple views to act. Cards mention each finding exactly once. Word budgets shrank ~50%. See `reference/output-format.md § What changed in v0.3`.
 - **v0.2.1 (2026-05)** — Three onboarding-polish gaps from the v0.2.0 self-review.
 - **v0.2.0 (2026-05)** — `--second-opinion` flag, additional lens variants, refined severity rubric.

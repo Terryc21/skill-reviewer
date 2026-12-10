@@ -30,9 +30,10 @@ Read these thoroughly (full content, not excerpts):
 3. Every file under `reference/`, `docs/`, or any other spec directory
 4. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` if present
 5. Contents of `examples/` directory
-6. `scripts/README.md` and skim each script (describe inputs/outputs/approach; don't quote line-by-line)
+6. `scripts/README.md` and skim each script (describe inputs/outputs/approach; don't quote line-by-line), plus any hooks config (`hooks/hooks.json`)
 7. `tests/README.md`, `tests/run.sh`, and any test harness or fixture files
-8. Any version-tracking files (`CHANGELOG.md`, `vN-roadmap.md`)
+8. Behavioral and trigger evals: every case folder under `evals/` (or an older `evals/evals.json`), and any trigger eval set, a JSON list of `{"query": ..., "should_trigger": ...}` objects anywhere under the reviewed path
+9. Any version-tracking files (`CHANGELOG.md`, `vN-roadmap.md`)
 
 If the skill is large (>10 reference files or >3,000 lines of spec), dispatch parallel Explore subagents in batches. But personally read SKILL.md, README.md, and the manifest files — these set the skill's voice and discoverability and require continuous attention.
 
@@ -128,6 +129,14 @@ After per-file analysis, look across files for the following.
 - Does the manifest description match the SKILL.md frontmatter description? If they differ, which one does Claude Code's router actually read?
 - Compare against Anthropic-published skill phrasing conventions (verb-first, concrete trigger phrases listed early)
 
+**Trigger measurement.** A static read judges wording; it cannot measure how often the description fires. That takes runs, which Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) does. Report which case applies:
+
+- **`disable-model-invocation: true` in the frontmatter:** the skill runs only when the user types it, so trigger tuning does not apply. Say so and skip the two cases below.
+- **A trigger eval set exists:** name its path and point to skill-creator's `scripts/run_loop.py` to measure it. Warn the author to spot-check failing queries by hand (`claude -p "<query>"`) before trusting a low score: the loop runs each query in headless `claude -p`, where interactive tools such as `AskUserQuestion` are missing, so a skill that opens with a question can score 0% recall while triggering correctly.
+- **No eval set:** recommend writing about 20 realistic queries, half of them near-misses that share keywords with the skill but need something else.
+
+A full `run_loop.py` pass is up to 300 headless runs (20 queries, 3 runs each, 5 iterations): roughly 20M to 40M tokens, a reasoned estimate, not a measurement. Recommend it; never present it as required. Link skill-creator; do not copy its scripts into the report.
+
 #### Error handling and edge cases
 
 - Destructive operations: backups? confirmations? recovery procedures?
@@ -152,6 +161,21 @@ After per-file analysis, look across files for the following.
 - What's tested? What's explicitly untested? What's *silently* untested (no acknowledgement)?
 - Are destructive helpers covered? (Common gap.)
 - Will the test suite catch regressions in the core features, or only in the easy-to-test helpers?
+- **Scripts tested vs behavior tested: report them separately.** Unit, golden and harness tests cover helper scripts. Behavior the skill drives through prose (what the model does when it follows SKILL.md) is covered only by behavioral evals: case folders under `evals/` (the layout skill-creator and `claude plugin eval` read), an older `evals/evals.json`, or an equivalent corpus of prompts with assertions.
+- **Prose-driven behavior with no eval, checked only by hand, is a gap.** Flag it even when the script tests are thorough. A written manual procedure is better than none but catches no regression on its own. Example of the partial case: `unforget`'s `tests/behavioral/` corpus has cases and a checker that runs on commit, but its model-driven half is run by hand.
+
+#### Run cost
+
+Every step of a run re-reads the whole context, so a run costs roughly its steps times the context each step carries. Read the skill for what it makes a session do, not only for its length.
+
+- **What loads on every run.** SKILL.md, anything it says to read up front, and anything a hook injects load every time. Material only one step uses belongs in a reference file read at that step. Cite lines that load early but are used late.
+- **Wakes, loops and subagents.** Instructions that wake a session (timers, reports, messages back), loop, or start subagents multiply cost by the context they re-read. Check that wakes are batched, and that every subagent brief names explicit paths and tells the subagent to run independent reads and searches together in one step. A brief that leaves the subagent to find paths one small read at a time pays full context for each read.
+- **Many reads for one fact.** Where the model reads many files to produce a count, a status or a yes/no, a script that prints one line would do. Name the script that could replace the reads.
+- **Cost claims.** A claim that a step is cheap, or that a change cut cost, is either measured (before and after figures from comparable runs, with the method) or only asserted. Flag assertions that a decision rests on.
+
+**Effectiveness comes first.** Never recommend a cut that drops a check, narrows what a review covers, loses context a step needs, or adds questions, steps or hand-offs for the user. Where the skill already made such a cut to save tokens, that trade-off is the finding: name what was lost and what it saved. A run that is costly because it is thorough is not a finding.
+
+Cost findings are rarely above 🟢 MEDIUM unless the skill runs on a timer or fans out, where cost multiplies. A cut that weakened a check is rated by the check it lost, not by the tokens it saved.
 
 ### Quality signals (always)
 
