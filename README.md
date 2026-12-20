@@ -221,7 +221,7 @@ v0.4.0 (December 2026). Six releases so far; the skill reviews itself after each
 
 ## Author
 
-Terry Nyberg, [Coffee & Code LLC](https://stuffolio.app/). If `skill-reviewer` has saved you from shipping a skill with quiet flaws, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated. Issue reports about what worked or didn't are more useful.
+Terry Nyberg, [Dark Roast Coding LLC](https://darkroastcoding.com/). If `skill-reviewer` has saved you from shipping a skill with quiet flaws, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated. Issue reports about what worked or didn't are more useful.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/stuffolio)
 
